@@ -3,7 +3,7 @@ import { motion, useScroll, useTransform } from "motion/react";
 import { Award, CalendarCheck, Clock, HeartPulse, MapPin, Phone, ShieldCheck, Smile, Sparkles, Star, Stethoscope } from "lucide-react";
 import { PH, inr } from "../models";
 import { CountUp, Parallax, Reveal, SplitWords, reducedMotion, scrollToId } from "../trinity/kit";
-import { Eyebrow, Faq, Img, RequestForm, Shell, tomorrowIso } from "../site";
+import { Eyebrow, Faq, Img, RequestForm, Shell, tomorrowIso, Voices } from "../site";
 
 const TREATMENTS = [
   { t: "Check-up & cleaning", d: "Full exam, scaling and polishing in one visit.", from: 799, mins: "40 min", icon: Sparkles, photo: PH.dentalChair },
@@ -149,6 +149,7 @@ export default function Dental() {
         </div>
       </section>
 
+      <Voices eyebrow="What patients say" title="Calm visits, honest advice." items={[{"text": "I put off my root canal for a year. It was done in one sitting and honestly did not hurt.", "name": "Ravi K.", "role": "Root canal · sample review"}, {"text": "They showed me a 3D preview of my aligners before I paid anything. Six months later, it matches.", "name": "Sneha P.", "role": "Clear aligners · sample review"}, {"text": "My son actually asks when his next check-up is. That says everything.", "name": "Farah S.", "role": "Kids' dentistry · sample review"}]} />
       <section className="py-20 bg-card border-y border-line">
         <div className="wrap grid lg:grid-cols-[0.8fr_1.2fr] gap-10">
           <Reveal><Eyebrow>Questions</Eyebrow><h2 className="mt-3 font-display text-4xl font-bold">Before your visit</h2></Reveal>

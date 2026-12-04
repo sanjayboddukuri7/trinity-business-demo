@@ -3,7 +3,7 @@ import { motion, useScroll, useTransform } from "motion/react";
 import { ArrowRight, BadgeIndianRupee, Briefcase, Building, CalendarClock, FileCheck2, Globe2, Landmark, Plane, Scale, UserRound } from "lucide-react";
 import { PH } from "../models";
 import { CountUp, Parallax, Reveal, reducedMotion, scrollToId } from "../trinity/kit";
-import { Eyebrow, Faq, Img, RequestForm, Shell, tomorrowIso } from "../site";
+import { Eyebrow, Faq, Img, RequestForm, Shell, tomorrowIso, Voices } from "../site";
 
 const SERVICES = [
   { t: "Income tax returns", d: "ITR filing for salaried people, professionals and businesses, with every deduction you are entitled to.", icon: FileCheck2 },
@@ -72,6 +72,7 @@ export default function CaFirm() {
         </div>
       </section>
 
+      <Voices eyebrow="Clients say" title="Filings on time, without the chasing." items={[{"text": "They remind us before every GST date, so we have not paid a late fee in two years.", "name": "Venkat R.", "role": "Distributor, Guntur · sample review"}, {"text": "Our company registration was done in nine days, with every document explained.", "name": "Ananya M.", "role": "Startup founder · sample review"}, {"text": "I send my bills on WhatsApp and my ITR is filed. That is all I have to do now.", "name": "Suresh B.", "role": "Salaried, Hyderabad · sample review"}]} />
       <section className="py-24">
         <div className="wrap grid lg:grid-cols-[0.8fr_1.2fr] gap-10">
           <Reveal><Eyebrow>Questions</Eyebrow><h2 className="mt-3 font-display text-4xl font-bold">Good to know</h2></Reveal>

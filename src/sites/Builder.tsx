@@ -3,7 +3,7 @@ import { motion, useScroll, useTransform } from "motion/react";
 import { ArrowRight, Calculator, ClipboardCheck, Compass, Hammer, HardHat, Home, KeyRound, Ruler, ShieldCheck } from "lucide-react";
 import { PH, inr } from "../models";
 import { CountUp, Reveal, reducedMotion, scrollToId } from "../trinity/kit";
-import { Eyebrow, Faq, Img, RequestForm, Shell } from "../site";
+import { Eyebrow, Faq, Img, RequestForm, Shell, Voices } from "../site";
 
 const PROJECTS = [
   { name: "Lakeview Residency", where: "Gachibowli", type: "48 apartments · G+8", done: 72, photo: PH.towers },
@@ -77,6 +77,7 @@ export default function Builder() {
       <Timeline />
       <Gallery />
 
+      <Voices eyebrow="Homeowners say" title="Built on time, and we could see it happen." items={[{"text": "We got weekly site photos while we lived abroad. The house was handed over a week early.", "name": "Prakash & Latha", "role": "Villa, Vijayawada · sample review"}, {"text": "The fixed price really was fixed. No surprise bills at the end.", "name": "Imran H.", "role": "G+2 home, Guntur · sample review"}, {"text": "They helped us pick materials that looked premium without blowing the budget.", "name": "Divya S.", "role": "Renovation · sample review"}]} />
       <section className="py-24">
         <div className="wrap grid lg:grid-cols-[0.8fr_1.2fr] gap-10">
           <Reveal><Eyebrow>Questions</Eyebrow><h2 className="mt-3 font-display text-4xl font-bold uppercase">Straight answers</h2></Reveal>
