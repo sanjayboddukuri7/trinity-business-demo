@@ -90,23 +90,25 @@ export function Eyebrow({ children }: { children: ReactNode }) {
 export function Faq({ items }: { items: { q: string; a: string }[] }) {
   const [open, setOpen] = useState<number | null>(0);
   return (
-    <div className="divide-y divide-line border-y border-line">
+    <div className="space-y-3">
       {items.map((f, i) => {
         const on = open === i;
         return (
-          <div key={f.q}>
-            <button onClick={() => setOpen(on ? null : i)} aria-expanded={on} className="w-full flex items-center justify-between gap-4 py-5 text-left font-semibold text-lg">
-              {f.q}
+          <motion.div key={f.q} layout initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.06 }}
+            className={"rounded-2xl border overflow-hidden transition-colors duration-300 " + (on ? "bg-accent text-on-accent border-transparent shadow-[0_24px_50px_-28px_var(--accent)]" : "bg-card border-line hover:border-accent")}>
+            <button onClick={() => setOpen(on ? null : i)} aria-expanded={on} className="w-full flex items-center gap-4 p-5 text-left">
+              <span className={"font-display text-2xl tabular-nums w-9 shrink-0 " + (on ? "opacity-70" : "text-accent")}>{String(i + 1).padStart(2, "0")}</span>
+              <span className="flex-1 font-semibold text-lg">{f.q}</span>
               <motion.span animate={{ rotate: on ? 180 : 0 }}><ChevronDown className="w-5 h-5" /></motion.span>
             </button>
             <AnimatePresence initial={false}>
               {on && (
-                <motion.p initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden text-muted pb-5 pr-8">
+                <motion.p initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden px-5 pb-5 pl-[4.25rem] opacity-90">
                   {f.a}
                 </motion.p>
               )}
             </AnimatePresence>
-          </div>
+          </motion.div>
         );
       })}
     </div>
@@ -146,7 +148,7 @@ export function RequestForm({ id, title, fields, submitLabel, storeKey, done }: 
     );
   }
   return (
-    <form onSubmit={submit} noValidate className="rounded-3xl bg-card border border-line p-6 sm:p-8 space-y-4 shadow-[0_30px_60px_-30px_rgba(0,0,0,0.25)]">
+    <form onSubmit={submit} noValidate className="relative rounded-3xl bg-card border border-line p-6 sm:p-8 space-y-4 shadow-[0_40px_90px_-40px_var(--accent)] ring-1 ring-accent/15">
       <div className="text-xl font-bold font-display">{title}</div>
       <div className="grid sm:grid-cols-2 gap-3">
         {fields.map((f) => (
